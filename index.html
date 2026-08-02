@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>resArch — references</title>
+    <meta
+      name="description"
+      content="A minimalist reference board for architects to collect, tag, and browse inspiration."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">prototype</p>
+          <h1>resArch</h1>
+          <p class="subtitle">
+            A quiet place for a small architecture circle to collect references,
+            tag them, and find them again.
+          </p>
+        </div>
+        <div class="topbar-actions">
+          <button id="seedButton" class="ghost">Load sample references</button>
+          <button id="clearButton" class="ghost danger">Clear local data</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel form-panel">
+          <div class="panel-head">
+            <h2>Add reference</h2>
+            <p>Prototype mode: data is stored in this browser only.</p>
+          </div>
+
+          <form id="referenceForm" class="reference-form">
+            <label>
+              <span>Title</span>
+              <input name="title" type="text" required placeholder="Therme Vals" />
+            </label>
+
+            <label>
+              <span>URL</span>
+              <input name="url" type="url" placeholder="https://…" />
+            </label>
+
+            <div class="split">
+              <label>
+                <span>Type</span>
+                <select name="type">
+                  <option>Project</option>
+                  <option>Material</option>
+                  <option>Detail</option>
+                  <option>Landscape</option>
+                  <option>Interior</option>
+                  <option>Text</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Year</span>
+                <input name="year" type="number" min="0" max="9999" placeholder="1996" />
+              </label>
+            </div>
+
+            <label>
+              <span>Tags</span>
+              <input
+                name="tags"
+                type="text"
+                placeholder="concrete, light, thermal bath, stone"
+              />
+            </label>
+
+            <label>
+              <span>Notes</span>
+              <textarea
+                name="notes"
+                rows="5"
+                placeholder="What matters here? Atmosphere, proportion, section, materiality…"
+              ></textarea>
+            </label>
+
+            <button type="submit" class="primary">Save reference</button>
+          </form>
+        </section>
+
+        <section class="panel board-panel">
+          <div class="panel-head board-head">
+            <div>
+              <h2>Reference board</h2>
+              <p id="countLabel">0 references</p>
+            </div>
+
+            <div class="toolbar">
+              <input id="searchInput" type="search" placeholder="Search title, tags, notes…" />
+              <select id="typeFilter">
+                <option value="all">All types</option>
+              </select>
+              <select id="sortSelect">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="title">Title A–Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="tag-strip" id="tagStrip"></div>
+          <div id="emptyState" class="empty-state">
+            <p>No references yet.</p>
+            <span>Add one on the left or load the sample set.</span>
+          </div>
+          <div id="cards" class="cards"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="cardTemplate">
+      <article class="card">
+        <div class="card-top">
+          <div>
+            <p class="card-type"></p>
+            <h3></h3>
+          </div>
+          <button class="ghost danger small delete-button" type="button">Delete</button>
+        </div>
+        <p class="card-meta"></p>
+        <p class="card-notes"></p>
+        <a class="card-link" target="_blank" rel="noreferrer noopener">Open reference</a>
+        <div class="card-tags"></div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
